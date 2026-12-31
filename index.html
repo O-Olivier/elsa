@@ -12,24 +12,51 @@
     <link rel="manifest" href="favicon/site.webmanifest">
 </head>
 <body>
-    <div id="loading-spinner" class="spinner-container hidden"> <!-- Start hidden -->
+    <div id="loading-spinner" class="spinner-container hidden">
         <div class="spinner"></div>
-        <p>Loading words...</p>
+        <p id="loading-text">Loading words...</p>
     </div>
 
+    <!-- HOME / WELCOME PAGE -->
     <div id="welcome-page" class="page active">
+        <button id="settings-btn" class="icon-button settings-button" title="AI Settings" aria-label="AI Settings">⚙️</button>
         <h1>Welcome Elsa to your Flashcards!</h1>
-        <p>You have <span id="word-count">0</span> words taught since 2024</p>
+        <p class="welcome-subtitle">You have <span id="word-count">0</span> words taught since 2024</p>
+
+        <!-- REPORTING: Key Usage Stats (Past 24h & Past 1 week) -->
+        <div id="usage-stats-card" class="usage-stats-card" aria-label="Usage statistics">
+            <div class="usage-stat-col">
+                <div class="usage-stat-title">Past 24h</div>
+                <div class="usage-stat-metrics">
+                    <span><strong id="stat-24h-words">0</strong> words</span>
+                    <span class="stat-dot">•</span>
+                    <span><strong id="stat-24h-sentences">0</strong> sentences</span>
+                </div>
+            </div>
+            <div class="usage-stat-divider"></div>
+            <div class="usage-stat-col">
+                <div class="usage-stat-title">Past 1 week</div>
+                <div class="usage-stat-metrics">
+                    <span><strong id="stat-7d-words">0</strong> words</span>
+                    <span class="stat-dot">•</span>
+                    <span><strong id="stat-7d-sentences">0</strong> sentences</span>
+                </div>
+            </div>
+        </div>
+
         <div class="button-container">
             <button id="daily-review-btn" class="nav-button daily">DAILY REVIEW</button>
             <button id="too-easy-btn" class="nav-button easy">TOO EASY</button>
             <button id="to-learn-btn" class="nav-button learn">TO LEARN</button>
+            <button id="cn-sentences-btn" class="nav-button cn-sentences">CN SENTENCES</button>
+            <button id="fren-sentences-btn" class="nav-button fren-sentences">FR/EN SENTENCES</button>
         </div>
     </div>
 
+    <!-- EXISTING FLASHCARD PAGE -->
     <div id="flashcard-page" class="page">
         <div class="flashcard">
-            <button id="home-btn" class="icon-button home-button">🏠</button>
+            <button id="home-btn" class="icon-button home-button" aria-label="Go Home">🏠</button>
             <div id="tone-display" class="tone-display"></div>
 
             <div id="flashcard-front">
@@ -45,11 +72,71 @@
                 <div id="pinyin-display" class="pinyin-display"></div>
                 <div id="english-display" class="english-display"></div>
                 <div id="flashcard-back-actions" class="flashcard-actions">
-                    {/* Buttons will be dynamically added here */}
+                    <!-- Buttons will be dynamically added here -->
                 </div>
             </div>
         </div>
         <p id="no-words-message" class="no-words-message" style="display:none;">No words in this category yet!</p>
+    </div>
+
+    <!-- NEW SENTENCES PAGE (3 VIEWS: CHINESE, PINYIN, FR/EN) -->
+    <div id="sentence-page" class="page">
+        <div class="flashcard sentence-card">
+            <button id="sentence-home-btn" class="icon-button home-button" aria-label="Go Home">🏠</button>
+            <button id="sentence-listen-btn" class="icon-button listen-top-button" title="Listen to Chinese sentence" aria-label="Listen">🔊</button>
+
+            <!-- VIEW 1/3: CHINESE SENTENCE -->
+            <div id="sentence-view-cn" class="sentence-view">
+                <div id="sentence-cn-display" class="sentence-cn-display"></div>
+                <div class="sentence-actions">
+                    <button id="btn-cn-to-pinyin" class="action-button sentence-btn-pinyin">PIN YIN</button>
+                    <button id="btn-cn-to-fren" class="action-button sentence-btn-fren">FR/EN</button>
+                    <button id="btn-cn-next" class="action-button sentence-btn-next">NEXT</button>
+                </div>
+            </div>
+
+            <!-- VIEW 2/3: PINYIN (FROM COLUMN B) -->
+            <div id="sentence-view-pinyin" class="sentence-view hidden-view">
+                <div id="sentence-pinyin-display" class="sentence-pinyin-display"></div>
+                <div class="sentence-actions">
+                    <button id="btn-pinyin-to-cn" class="action-button sentence-btn-cn">CHINESE</button>
+                    <button id="btn-pinyin-to-fren" class="action-button sentence-btn-fren">FR/EN</button>
+                    <button id="btn-pinyin-next" class="action-button sentence-btn-next">NEXT</button>
+                </div>
+            </div>
+
+            <!-- VIEW 3/3: FRENCH & ENGLISH (AI TRANSLATION) -->
+            <div id="sentence-view-fren" class="sentence-view hidden-view">
+                <div class="sentence-fren-block">
+                    <div id="sentence-fr-display" class="sentence-fr-display"></div>
+                    <div id="sentence-en-display" class="sentence-en-display"></div>
+                </div>
+                <div class="sentence-actions">
+                    <button id="btn-fren-to-cn" class="action-button sentence-btn-cn">CHINESE</button>
+                    <button id="btn-fren-to-pinyin" class="action-button sentence-btn-pinyin">PINYIN</button>
+                    <button id="btn-fren-next" class="action-button sentence-btn-next">NEXT</button>
+                </div>
+            </div>
+
+            <div id="sentence-source-note" class="sentence-source-note"></div>
+        </div>
+    </div>
+
+    <!-- OPTIONAL AI SETTINGS MODAL (FOR DIRECT BROWSER GEMINI KEY IF NOT USING APPS SCRIPT) -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>AI Sentence Settings</h2>
+            <p class="modal-desc">
+                Sentences use your Google Apps Script backend by default. You can optionally store a Gemini API key in this browser for direct AI generation.
+            </p>
+            <label for="gemini-key-input" class="modal-label">Gemini API Key (stored locally only)</label>
+            <input type="password" id="gemini-key-input" class="modal-input" placeholder="AIza...">
+            <div class="modal-actions">
+                <button id="save-settings-btn" class="action-button sentence-btn-cn">SAVE</button>
+                <button id="clear-settings-btn" class="action-button sentence-btn-next">CLEAR</button>
+                <button id="close-settings-btn" class="action-button sentence-btn-fren">CLOSE</button>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>
