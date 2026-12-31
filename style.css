@@ -25,6 +25,7 @@ body {
     max-width: 400px; /* Mobile-like width */
     padding: 20px;
     box-sizing: border-box;
+    position: relative;
 }
 
 .page.active {
@@ -38,22 +39,94 @@ h1 {
     margin-bottom: 10px;
 }
 
-#welcome-page p {
-    font-size: 1.1em;
+#welcome-page .welcome-subtitle {
+    font-size: 1.05em;
     color: #555;
-    margin-bottom: 30px;
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+/* Usage Reporting Card on Home Screen */
+.usage-stats-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 92%;
+    background: #ffffff;
+    border: 2px solid #ffd6ea;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 8px rgba(255, 105, 180, 0.1);
+    box-sizing: border-box;
+}
+
+.usage-stat-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.usage-stat-divider {
+    width: 1px;
+    height: 34px;
+    background-color: #f3d1e3;
+    margin: 0 6px;
+}
+
+.usage-stat-title {
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #ff69b4;
+}
+
+.usage-stat-metrics {
+    font-size: 0.78em;
+    color: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.usage-stat-metrics strong {
+    color: #222;
+    font-size: 1.05em;
+}
+
+.stat-dot {
+    color: #ccc;
+}
+
+.settings-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 1.3em;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.settings-button:hover {
+    opacity: 1;
+    transform: rotate(20deg);
 }
 
 .button-container {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    width: 80%;
+    gap: 13px;
+    width: 82%;
 }
 
 .nav-button {
-    padding: 15px 20px;
-    font-size: 1.1em;
+    padding: 14px 20px;
+    font-size: 1.05em;
     font-weight: 600;
     border: none;
     border-radius: 25px; /* Rounded buttons */
@@ -75,6 +148,8 @@ h1 {
 .nav-button.daily { background-color: #87ceeb; } /* Sky Blue */
 .nav-button.easy { background-color: #90ee90; } /* Light Green */
 .nav-button.learn { background-color: #ffa07a; } /* Light Salmon */
+.nav-button.cn-sentences { background-color: #b39ddb; } /* Soft Lavender */
+.nav-button.fren-sentences { background-color: #f4a261; } /* Warm Apricot */
 
 .flashcard {
     background-color: #fff;
@@ -82,11 +157,12 @@ h1 {
     padding: 30px 20px 20px 20px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.15);
     width: 100%;
-    min-height: 400px; 
+    min-height: 400px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
+    box-sizing: border-box;
 }
 
 .icon-button {
@@ -98,26 +174,33 @@ h1 {
 
 .home-button {
     position: absolute;
-    top: 15px;    /* Moved to top */
-    left: 15px;   /* Moved to left */
-    font-size: 1.8em; 
-    z-index: 20; /* Ensure it's above tone display if positions overlap */
+    top: 15px;
+    left: 15px;
+    font-size: 1.8em;
+    z-index: 20;
+}
+
+.listen-top-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5em;
+    z-index: 20;
 }
 
 .tone-display {
     position: absolute;
-    top: 10px;        /* Higher */
+    top: 10px;
     right: 15px;
-    font-size: 1.8em;  /* Smaller */
+    font-size: 1.8em;
     font-weight: bold;
     z-index: 10;
 }
-.tone-1 { color: #28a745; } 
-.tone-2 { color: #dc3545; } 
-.tone-3 { color: #800080; } 
-.tone-4 { color: #007bff; } 
-.tone-neutral { color: #6c757d; } 
-
+.tone-1 { color: #28a745; }
+.tone-2 { color: #dc3545; }
+.tone-3 { color: #800080; }
+.tone-4 { color: #007bff; }
+.tone-neutral { color: #6c757d; }
 
 #flashcard-front, #flashcard-back {
     width: 100%;
@@ -129,23 +212,22 @@ h1 {
 }
 
 #flashcard-back {
-    display: none; 
+    display: none;
 }
 
 #char-display {
-    font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive; 
-    font-size: 6em; /* Adjusted due to smaller tone, can tweak */
+    font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+    font-size: 6em;
     color: #333;
     margin-bottom: 20px;
-    line-height: 1.1; 
-    padding-right: 35px; /* Adjusted for smaller tone */
-    padding-left: 10px;  
+    line-height: 1.1;
+    padding-right: 35px;
+    padding-left: 10px;
     position: relative;
     text-align: center;
     width: 100%;
-    box-sizing: border-box; 
+    box-sizing: border-box;
 }
-
 
 .char-display-back {
     font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
@@ -168,38 +250,37 @@ h1 {
 
 .flashcard-actions {
     display: flex;
-    flex-wrap: wrap; /* Allow buttons to wrap */
-    gap: 8px; /* Reduced gap for tighter packing */
+    flex-wrap: wrap;
+    gap: 8px;
     width: 100%;
-    justify-content: center; 
+    justify-content: center;
     margin-top: auto;
-    padding-top: 15px; /* Reduced padding */
+    padding-top: 15px;
 }
 
 .action-button {
-    padding: 10px 12px; /* Adjusted padding */
-    font-size: 0.85em;  /* Adjusted font size */
+    padding: 10px 12px;
+    font-size: 0.85em;
     font-weight: 600;
     border: none;
-    border-radius: 18px; 
+    border-radius: 18px;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     color: white;
     box-shadow: 0 3px 5px rgba(0,0,0,0.1);
-    
-    flex-grow: 1;  
-    flex-basis: 100px; /* Adjusted base width, aim for 2-3 buttons per row */
-    max-width: 48%; /* Ensure two buttons can fit with gap */
-    text-align: center; 
-    min-height: 40px; /* Give some min height */
-    display: flex; /* For aligning text vertically if needed */
+    flex-grow: 1;
+    flex-basis: 100px;
+    max-width: 48%;
+    text-align: center;
+    min-height: 40px;
+    display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .action-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 8px rgba(0,0,0,0.15); /* Enhanced hover shadow */
+    box-shadow: 0 5px 8px rgba(0,0,0,0.15);
 }
 .action-button:active {
     transform: translateY(0px);
@@ -208,34 +289,203 @@ h1 {
 
 /* SHOW ANSWER and NEXT WORD (front) buttons */
 #flashcard-front .action-button {
-    background-color: #4a5066; 
-    flex-basis: 120px; /* Can be a bit wider if only two */
-    max-width: 45%; /* Ensure they fit side by side */
+    background-color: #4a5066;
+    flex-basis: 120px;
+    max-width: 45%;
 }
 #flashcard-front .action-button:hover {
-    background-color: #393e50; 
+    background-color: #393e50;
 }
 
-
 /* Specific colors for action buttons on the BACK of the card */
-#flashcard-back-actions .action-button.listen { background-color: #0069d9; } 
+#flashcard-back-actions .action-button.listen { background-color: #0069d9; }
 #flashcard-back-actions .action-button.listen:hover { background-color: #0056b3; }
 
-#flashcard-back-actions .action-button.too-easy-action { background-color: #218838; } 
+#flashcard-back-actions .action-button.too-easy-action { background-color: #218838; }
 #flashcard-back-actions .action-button.too-easy-action:hover { background-color: #1e7e34; }
 
-#flashcard-back-actions .action-button.to-learn-action { background-color: #e0a800; color: #212529; } 
+#flashcard-back-actions .action-button.to-learn-action { background-color: #e0a800; color: #212529; }
 #flashcard-back-actions .action-button.to-learn-action:hover { background-color: #d39e00; }
 
-#flashcard-back-actions .action-button.not-too-easy-action { background-color: #c85e08; } 
+#flashcard-back-actions .action-button.not-too-easy-action { background-color: #c85e08; }
 #flashcard-back-actions .action-button.not-too-easy-action:hover { background-color: #b85607; }
 
-#flashcard-back-actions .action-button.learnt-action { background-color: #563d7c; } 
+#flashcard-back-actions .action-button.learnt-action { background-color: #563d7c; }
 #flashcard-back-actions .action-button.learnt-action:hover { background-color: #493369; }
 
-#flashcard-back-actions .action-button.next-word-action { background-color: #5a6268; } 
+#flashcard-back-actions .action-button.next-word-action { background-color: #5a6268; }
 #flashcard-back-actions .action-button.next-word-action:hover { background-color: #494f54; }
 
+/* --- SENTENCE PRACTICE VIEWS --- */
+.sentence-card {
+    padding-top: 55px;
+}
+
+.sentence-view {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.sentence-view.hidden-view {
+    display: none;
+}
+
+.sentence-cn-display {
+    font-family: 'Ma Shan Zheng', 'ZCOOL KuaiLe', cursive;
+    font-size: 2.8em;
+    line-height: 1.35;
+    color: #2c2c2c;
+    margin: auto 0;
+    padding: 16px 8px;
+    word-break: break-word;
+}
+
+.sentence-pinyin-display {
+    font-size: 1.55em;
+    line-height: 1.5;
+    color: #444;
+    font-weight: 600;
+    margin: auto 0;
+    padding: 16px 8px;
+    word-break: break-word;
+}
+
+.sentence-fren-block {
+    margin: auto 0;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.sentence-fr-display {
+    font-size: 1.45em;
+    font-weight: 600;
+    color: #2c3e50;
+    line-height: 1.35;
+}
+
+.sentence-en-display {
+    font-size: 1.25em;
+    color: #666;
+    line-height: 1.35;
+}
+
+.sentence-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.sentence-actions .action-button {
+    flex-basis: 28%;
+    max-width: 32%;
+    min-width: 84px;
+    font-size: 0.85em;
+    padding: 10px 8px;
+}
+
+.sentence-btn-cn { background-color: #7e57c2; }
+.sentence-btn-cn:hover { background-color: #673ab7; }
+
+.sentence-btn-pinyin { background-color: #26a69a; }
+.sentence-btn-pinyin:hover { background-color: #00897b; }
+
+.sentence-btn-fren { background-color: #ec7063; }
+.sentence-btn-fren:hover { background-color: #d9534f; }
+
+.sentence-btn-next { background-color: #4a5066; }
+.sentence-btn-next:hover { background-color: #393e50; }
+
+.sentence-source-note {
+    font-size: 0.72em;
+    color: #999;
+    margin-top: 10px;
+    min-height: 1em;
+}
+
+/* --- SETTINGS MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 20px;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.modal-card h2 {
+    margin: 0 0 8px 0;
+    color: #ff69b4;
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.modal-desc {
+    font-size: 0.82em;
+    color: #555;
+    margin: 0 0 14px 0;
+    line-height: 1.45;
+}
+
+.modal-label {
+    display: block;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    font-size: 0.9em;
+    box-sizing: border-box;
+    margin-bottom: 14px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.modal-actions .action-button {
+    flex-basis: 30%;
+    max-width: 33%;
+}
 
 .no-words-message {
     font-size: 1.2em;
@@ -244,7 +494,7 @@ h1 {
 }
 
 .spinner-container {
-    display: flex; 
+    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -262,8 +512,8 @@ h1 {
 }
 
 .spinner {
-    border: 8px solid #f3f3f3; 
-    border-top: 8px solid #ff69b4; 
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #ff69b4;
     border-radius: 50%;
     width: 60px;
     height: 60px;
